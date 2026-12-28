@@ -23,3 +23,13 @@ go test ./...                      # rule checks
 ```
 
 ![Event history](event-history.png)
+
+## Diagrid run (optional bonus)
+
+```sh
+diagrid dev run --project default --id letter-tube -- go run .
+```
+
+Instance `d2e13224-e188-4fa2-bc8a-675ad3e8cd10` completed with the same output.
+
+![Diagrid workflow graph](diagrid-graph.png)
