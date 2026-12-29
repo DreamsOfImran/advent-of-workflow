@@ -1,0 +1,9 @@
+version: 1
+apps:
+  - appID: hangar
+    appDirPath: ./hangar
+    command: ["go", "run", "."]
+  - appID: station
+    appDirPath: ./station
+    daprHTTPPort: 3500
+    command: ["go", "run", "."]
