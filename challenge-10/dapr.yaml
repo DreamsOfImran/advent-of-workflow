@@ -1,0 +1,8 @@
+version: 1
+common:
+  resourcesPath: ./resources
+  configFilePath: ./config.yaml
+apps:
+  - appID: deck-four
+    appDirPath: .
+    command: ["go", "run", "."]

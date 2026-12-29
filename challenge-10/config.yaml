@@ -1,0 +1,9 @@
+apiVersion: dapr.io/v1alpha1
+kind: Configuration
+metadata:
+  name: deck-four
+spec:
+  workflow:
+    activityConcurrencyLimits:
+      - name: Assemble # across all crates, the reactor can power three lines at once
+        maxConcurrent: 3
