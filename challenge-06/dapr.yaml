@@ -1,0 +1,7 @@
+version: 1
+common:
+  resourcesPath: ./resources
+apps:
+  - appID: tube-bank
+    appDirPath: .
+    command: ["go", "run", "."]
