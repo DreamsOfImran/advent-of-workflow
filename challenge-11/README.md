@@ -52,3 +52,14 @@ Attempts: TRAIN 1 + DOLL 1 + KITE 2 = 4.
 Both apps running:
 
 ![Dev Dashboard with southern-workshop and station healthy](both-apps.png)
+
+## Diagrid run (optional bonus)
+
+```sh
+diagrid dev run --project default -f dapr.yaml
+```
+
+Instance `4874c5a7-06be-44bf-b992-6eed275e791f` completed with the same output. The graph labels
+`KITE` "2 retries": it was painted in two attempts, one failure and one retry.
+
+![Diagrid workflow graph](diagrid-graph.png)
