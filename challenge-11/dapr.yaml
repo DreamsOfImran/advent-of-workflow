@@ -1,0 +1,10 @@
+version: 1
+common:
+  resourcesPath: ./resources
+apps:
+  - appID: southern-workshop
+    appDirPath: ./southern-workshop
+    command: ["go", "run", "."]
+  - appID: station
+    appDirPath: ./station
+    command: ["go", "run", "."]
