@@ -13,21 +13,25 @@ import (
 
 // newest is the exact version new routes start on. Instances in flight keep the name they were
 // started with, so every version stays registered until its last instance finishes.
-const newest = "RoutePlannerV1"
+const newest = "RoutePlannerV2"
 
 func main() {
 	r := workflow.NewRegistry()
-	for _, w := range []workflow.Workflow{RoutePlannerV1} {
+	for _, w := range []workflow.Workflow{RoutePlannerV1, RoutePlannerV2, RegionPlanner} {
 		if err := r.AddWorkflow(w); err != nil {
 			log.Fatal(err)
 		}
 	}
-	for _, a := range []workflow.Activity{PlanRegion} {
+	for _, a := range []workflow.Activity{PlanRegion, CheckAirspace} {
 		if err := r.AddActivity(a); err != nil {
 			log.Fatal(err)
 		}
 	}
 
+	var err error
+	if state, err = dapr.NewClient(); err != nil {
+		log.Fatal(err)
+	}
 	client, err := dapr.NewWorkflowClient()
 	if err != nil {
 		log.Fatal(err)
